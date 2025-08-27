@@ -11,7 +11,11 @@ import {
   MessageCircle
 } from 'lucide-react';
 
-const Footer = () => {
+interface FooterProps {
+  onPrivacyPolicyClick?: () => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ onPrivacyPolicyClick }) => {
   const [email, setEmail] = useState('');
   const [messageForm, setMessageForm] = useState({
     name: '',
@@ -227,13 +231,23 @@ const Footer = () => {
             </p>
             <div className="flex space-x-6">
               {links.legal.map((link, index) => (
-                <a
-                  key={index}
-                  href={link.href}
-                  className="text-white/70 hover:text-white text-sm transition-colors"
-                >
-                  {link.name}
-                </a>
+                link.name === 'Privacy Policy' ? (
+                  <button
+                    key={index}
+                    onClick={onPrivacyPolicyClick}
+                    className="text-white/70 hover:text-white text-sm transition-colors cursor-pointer"
+                  >
+                    {link.name}
+                  </button>
+                ) : (
+                  <a
+                    key={index}
+                    href={link.href}
+                    className="text-white/70 hover:text-white text-sm transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                )
               ))}
             </div>
           </div>
